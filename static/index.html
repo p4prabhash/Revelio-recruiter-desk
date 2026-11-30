@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Relay — Revelio recruiter desk</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="mark">Relay</span>
+      <span class="sub">Recruiter desk on Revelio</span>
+    </div>
+    <div class="stats" id="stats"></div>
+    <button type="button" class="text-btn" id="open-dictionary">Data dictionary</button>
+  </header>
+
+  <main>
+    <section class="chat" aria-label="Recruiter agent">
+      <div class="chat-log" id="chat-log"></div>
+      <form id="chat-form">
+        <label class="sr" for="chat-input">Message the agent</label>
+        <textarea id="chat-input" rows="2" placeholder="Java developers in India"></textarea>
+        <button type="submit">Send</button>
+      </form>
+    </section>
+
+    <section class="board" aria-label="Matches">
+      <div class="board-head">
+        <div>
+          <p class="kicker" id="board-kicker">Talent</p>
+          <h1 id="board-title">Ask Relay who to approach</h1>
+        </div>
+        <form id="search-form" class="search">
+          <label class="sr" for="search-input">Search the extract</label>
+          <input id="search-input" type="search" placeholder="Search title, role, country" />
+        </form>
+      </div>
+      <p class="filters" id="filters"></p>
+      <div id="results" class="results"></div>
+    </section>
+
+    <aside class="drawer" aria-label="Profile and pipeline">
+      <div class="tabs">
+        <button type="button" class="tab on" data-tab="profile">Profile</button>
+        <button type="button" class="tab" data-tab="pipeline">Pipeline</button>
+      </div>
+      <div id="profile" class="pane"></div>
+      <div id="pipeline" class="pane hidden"></div>
+    </aside>
+  </main>
+
+  <dialog id="dictionary">
+    <form method="dialog" class="dict-head">
+      <div>
+        <p class="kicker">Revelio Data Dictionary v2</p>
+        <h2>What this desk is allowed to use</h2>
+      </div>
+      <button value="close" class="text-btn">Close</button>
+    </form>
+    <div id="dictionary-body" class="dict-body"></div>
+  </dialog>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

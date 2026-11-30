@@ -1,0 +1,448 @@
+{
+  "source": "Revelio_Data_Dictionary_v2.xlsx",
+  "generated": "2026-11-20",
+  "snapshot_policy": "Agent reads the latest snapshot of each family present in the local CSV extract, plus unversioned REFTBL lookups.",
+  "privacy": "Predicted sex and ethnicity columns are not loaded. Profiles have no email or phone; connect happens inside this desk.",
+  "families": [
+    {
+      "family": "REFTBL_JOB_TAXONOMY",
+      "subject": "Reference \u2013 Roles",
+      "type": "Lookup / hierarchy",
+      "latest_table": "REFTBL_JOB_TAXONOMY",
+      "rows": "1500",
+      "grain": "One row per MAPPED_ROLE",
+      "primary_key": "MAPPED_ROLE",
+      "description": "Legacy (pre-V3) Revelio job taxonomy. Maps each MAPPED_ROLE (lower-case standardised job title) to progressively coarser role clusters, from ROLE_K1250 down to ROLE_K7, the 7 job categories (Engineer, Finance, Sales, Admin, Operations, Marketing, Scientist)."
+    },
+    {
+      "family": "REFTBL_JOB_TAXONOMY_V3",
+      "subject": "Reference \u2013 Roles",
+      "type": "Lookup / hierarchy",
+      "latest_table": "REFTBL_JOB_TAXONOMY_V3",
+      "rows": "1054003",
+      "grain": "One row per ROLE_V3_ID \u00d7 RICS_LABEL",
+      "primary_key": "ROLE_V3_ID + RICS_LABEL",
+      "description": "Current (V3) job taxonomy. The finest role (ROLE_V3_ID / ROLE_K17000_V3) is rolled up to K10000, K5000, K1500, K1000, K500, K150, K50 and K10 groupings. Every role appears once per RICS_LABEL and each label gives its own roll-up: 'global' (the general one, used by the fact tables), 'onet' (presumably an O*NET-based grouping) and 60 industry-specific variants ('rics_k50: <industry>', 'rics_k10: <industry>')."
+    },
+    {
+      "family": "REFTBL_LOCATION_MAPPER",
+      "subject": "Reference \u2013 Location",
+      "type": "Lookup",
+      "latest_table": "REFTBL_LOCATION_MAPPER",
+      "rows": "160597157",
+      "grain": "One row per raw LOCATION string",
+      "primary_key": "LOCATION",
+      "description": "Maps raw free-text location strings to standardised geography: city, state (and abbreviation), country, ISO-2 code, metro area, urban area, world region, admin area, US MSA, and latitude/longitude."
+    },
+    {
+      "family": "REFTBL_MAPPEDROLE2ONET2019",
+      "subject": "Reference \u2013 Roles",
+      "type": "Crosswalk",
+      "latest_table": "REFTBL_MAPPEDROLE2ONET2019",
+      "rows": "1500",
+      "grain": "One row per MAPPED_ROLE",
+      "primary_key": "MAPPED_ROLE",
+      "description": "Crosswalk from Revelio MAPPED_ROLE to the O*NET-SOC 2019 occupation code and title."
+    },
+    {
+      "family": "REFTBL_MONTH_TABLE",
+      "subject": "Reference \u2013 Calendar",
+      "type": "Calendar spine",
+      "latest_table": "REFTBL_MONTH_TABLE",
+      "rows": "264",
+      "grain": "One row per calendar month",
+      "primary_key": "MONTH",
+      "description": "Month calendar: one row per month (MONTH = first day of the month) with the following month in NEXT_MONTH."
+    },
+    {
+      "family": "REFTBL_RCID2INDUSTRY",
+      "subject": "Reference \u2013 Industry",
+      "type": "Lookup",
+      "latest_table": "REFTBL_RCID2INDUSTRY",
+      "rows": "5531808",
+      "grain": "One row per RCID",
+      "primary_key": "RCID",
+      "description": "Assigns each company (RCID) an industry code and description, e.g. 3308 Information Technology Services."
+    },
+    {
+      "family": "REFTBL_RCID2SECTOR",
+      "subject": "Reference \u2013 Industry",
+      "type": "Lookup",
+      "latest_table": "REFTBL_RCID2SECTOR",
+      "rows": "5531808",
+      "grain": "One row per RCID",
+      "primary_key": "RCID",
+      "description": "Assigns each company (RCID) a sector code and description, e.g. 3300 Technology Services."
+    },
+    {
+      "family": "REFTBL_RICS2GICS",
+      "subject": "Reference \u2013 Industry",
+      "type": "Crosswalk",
+      "latest_table": "REFTBL_RICS2GICS",
+      "rows": "400",
+      "grain": "One row per RICS_K400 industry",
+      "primary_key": "RICS_K400",
+      "description": "Crosswalk from Revelio's industry classification (RICS_K400) to GICS: sub-industry name, 8-digit GICS code and GICS sector name."
+    },
+    {
+      "family": "REFTBL_RICS_TAXONOMY",
+      "subject": "Reference \u2013 Industry",
+      "type": "Lookup / hierarchy",
+      "latest_table": "REFTBL_RICS_TAXONOMY",
+      "rows": "400",
+      "grain": "One row per RICS_K400 industry",
+      "primary_key": "RICS_K400",
+      "description": "Hierarchy of the Revelio Industry Classification System (RICS): the 400 finest industries (RICS_K400) rolled up to 200, 150, 100 and 50 groups."
+    },
+    {
+      "family": "REFTBL_SKILL_SIMILARITY",
+      "subject": "Reference \u2013 Skills",
+      "type": "Lookup (pairwise)",
+      "latest_table": "REFTBL_SKILL_SIMILARITY",
+      "rows": "850000",
+      "grain": "One row per SKILL1 \u00d7 SKILL2 pair",
+      "primary_key": "SKILL1 + SKILL2",
+      "description": "Skill-to-skill similarity. Each row pairs a skill (SKILL1) with a related skill (SKILL2) and gives their COSINE_SIMILARITY (higher = more alike), so every skill comes with a list of its closest skills."
+    },
+    {
+      "family": "REFTBL_SKILL_TAXONOMY",
+      "subject": "Reference \u2013 Skills",
+      "type": "Lookup / hierarchy",
+      "latest_table": "REFTBL_SKILL_TAXONOMY",
+      "rows": "33418",
+      "grain": "One row per standardised skill (SKILL_MAPPED)",
+      "primary_key": "SKILL_MAPPED",
+      "description": "Current skill taxonomy. Maps each standardised skill (SKILL_MAPPED, written in Title Case, e.g. 'System Testing') to progressively coarser skill clusters at seven levels: SKILL_K15000, SKILL_K5000, SKILL_K1500, SKILL_K500, SKILL_K150, SKILL_K50 and SKILL_K15, the broadest families (e.g. Healthcare, Finance, Software Development). Cluster labels are short readable names."
+    },
+    {
+      "family": "REFTBL_SKILL_TAXONOMY_OLD",
+      "subject": "Reference \u2013 Skills",
+      "type": "Lookup / hierarchy",
+      "latest_table": "REFTBL_SKILL_TAXONOMY_OLD",
+      "rows": "10505",
+      "grain": "One row per raw SKILL string",
+      "primary_key": "SKILL",
+      "description": "Older skill taxonomy. Maps a raw skill string (SKILL) to a standardised skill (SKILL_MAPPED) and to skill clusters at 21 granularities from SKILL_K2500 down to SKILL_K25. Everything is lower-case; cluster labels are three representative skills joined by ' / ' (e.g. 'c# / .net / asp.net')."
+    },
+    {
+      "family": "REVELIO_COMPANY_REF_FULL",
+      "subject": "Company Master",
+      "type": "Dimension",
+      "latest_table": "REVELIO_COMPANY_REF_FULL_202611",
+      "rows": "34401275",
+      "grain": "One row per company (RCID)",
+      "primary_key": "RCID",
+      "description": "Company master. Revelio company ID (RCID) with name, website, LinkedIn URL, year founded, industry codes (NAICS, RICS_K400, GICS, NACE), security and legal identifiers (FactSet entity ID, ticker, exchange, SEDOL, ISIN, CIK, LEI) and corporate-hierarchy columns (CHILD_RCID, ULTIMATE_PARENT_RCID)."
+    },
+    {
+      "family": "REVELIO_GLASSDOOR_INTERVIEWS",
+      "subject": "Employee Sentiment & Reviews",
+      "type": "Fact \u2013 event level",
+      "latest_table": "REVELIO_GLASSDOOR_INTERVIEWS_202611",
+      "rows": "6571754",
+      "grain": "One row per interview review",
+      "primary_key": "INTERVIEW_ID",
+      "description": "Glassdoor interview reviews. Each row is one candidate's account of an interview: company, job title and mapped role, location, difficulty, duration in days, outcome (offer accepted / declined / no offer), overall experience, how they got the interview, free-text process description, helpful votes."
+    },
+    {
+      "family": "REVELIO_INDEED_EMPLOYER_RATINGS",
+      "subject": "Employee Sentiment & Reviews",
+      "type": "Fact \u2013 aggregate",
+      "latest_table": "REVELIO_INDEED_EMPLOYER_RATINGS_202611",
+      "rows": "12985443",
+      "grain": "One row per Indeed company page",
+      "primary_key": "INDEED_COMPANY_ID",
+      "description": "Indeed employer ratings, one summary line per Indeed company page: average rating and review count overall and for five dimensions (compensation & benefits, culture & values, job security & advancement, management, work-life balance), plus yes/no counts for CEO approval, recommend to a friend, salary vs cost of living and salary satisfaction."
+    },
+    {
+      "family": "REVELIO_INDEED_HAPPINESS",
+      "subject": "Employee Sentiment & Reviews",
+      "type": "Fact \u2013 aggregate",
+      "latest_table": "REVELIO_INDEED_HAPPINESS_202611",
+      "rows": "175091",
+      "grain": "One row per Indeed company page",
+      "primary_key": "INDEED_COMPANY_ID",
+      "description": "Indeed Work Happiness scores per company: response count, an overall score and grade, and a score plus grade (POOR / FAIR / GOOD / GREAT / EXCELLENT) for 15 dimensions \u2013 happiness, achievement, flexibility, appreciation, stress, energised, manager, purpose, support, inclusive, belonging, learning, trust, paid fairly, satisfied."
+    },
+    {
+      "family": "REVELIO_INDIVIDUAL_POSITION",
+      "subject": "Workforce Profiles",
+      "type": "Fact \u2013 event level",
+      "latest_table": "REVELIO_INDIVIDUAL_POSITION_202611",
+      "rows": "1997266102",
+      "grain": "One row per position (USER_ID \u00d7 job spell)",
+      "primary_key": "POSITION_ID",
+      "description": "Core workforce table. Each row is one position (job spell) held by a person: employer (raw, cleaned and mapped to RCID / ultimate parent), location, start and end dates, raw job title and description, role mappings (MAPPED_ROLE, JOB_CATEGORY, V3 role), seniority, modelled salary and total compensation, sampling weights and full-time probability."
+    },
+    {
+      "family": "REVELIO_INDIVIDUAL_USER",
+      "subject": "Workforce Profiles",
+      "type": "Dimension",
+      "latest_table": "REVELIO_INDIVIDUAL_USER_202611",
+      "rows": "1048434397",
+      "grain": "One row per person (USER_ID)",
+      "primary_key": "USER_ID",
+      "description": "Person-level attributes: gender probabilities (F_PROB, M_PROB), ethnicity probabilities (white, black, API, Hispanic, native, multiple), the resulting predicted labels, a PRESTIGE score and HIGHEST_DEGREE."
+    },
+    {
+      "family": "REVELIO_INDIVIDUAL_USER_EDUCATION",
+      "subject": "Workforce Profiles",
+      "type": "Fact \u2013 event level",
+      "latest_table": "REVELIO_INDIVIDUAL_USER_EDUCATION_202611",
+      "rows": "846792625",
+      "grain": "One row per education record (USER_ID \u00d7 school \u00d7 programme)",
+      "primary_key": "None identified",
+      "description": "Education history. Each row is one education record of a person: school name (raw), school ID (RSID), institution prestige, start and end dates, raw degree and field of study, plus standardised DEGREE (7 values) and FIELD (18 values)."
+    },
+    {
+      "family": "REVELIO_INDIVIDUAL_USER_SKILL",
+      "subject": "Workforce Profiles",
+      "type": "Bridge (long format)",
+      "latest_table": "REVELIO_INDIVIDUAL_USER_SKILL_202611",
+      "rows": "12791037799",
+      "grain": "One row per USER_ID \u00d7 skill",
+      "primary_key": "USER_ID + SKILL_RAW",
+      "description": "Skills listed by each person, one skill per row: the raw skill text (SKILL_RAW) and its standardised form (SKILL_MAPPED)."
+    },
+    {
+      "family": "REVELIO_LAYOFFS",
+      "subject": "Layoffs",
+      "type": "Fact \u2013 event level",
+      "latest_table": "REVELIO_LAYOFFS_202611",
+      "rows": "64034",
+      "grain": "One row per layoff notice / event",
+      "primary_key": "None identified",
+      "description": "Layoff notices. Each row is one layoff or closure event: company (mapped to RCID and ultimate parent where possible), US state, city and metro area, layoff date, type (closure, permanent / temporary layoff, mass layoff \u2026) and number of employees affected."
+    },
+    {
+      "family": "REVELIO_SENTIMENT_INDEED_INDIVIDUAL_REVIEWS",
+      "subject": "Employee Sentiment & Reviews",
+      "type": "Fact \u2013 event level",
+      "latest_table": "REVELIO_SENTIMENT_INDEED_INDIVIDUAL_REVIEWS_202611",
+      "rows": "31521740",
+      "grain": "One row per review",
+      "primary_key": "REVIEW_ID",
+      "description": "Individual employee reviews from Indeed. Each row is one review: company (RCID), Indeed industry, job title (raw, Indeed-normalised and Revelio role mapping), headline, pros / cons / full text, overall rating and five sub-ratings (1\u20135), helpful votes, author location and record-maintenance timestamps."
+    },
+    {
+      "family": "REVELIO_SENTIMENT_INDIVIDUAL_REVIEWS",
+      "subject": "Employee Sentiment & Reviews",
+      "type": "Fact \u2013 event level",
+      "latest_table": "REVELIO_SENTIMENT_INDIVIDUAL_REVIEWS_202611",
+      "rows": "45056094",
+      "grain": "One row per review",
+      "primary_key": "REVIEW_ID",
+      "description": "Individual employee reviews (the fields \u2013 CEO approval, business outlook, senior leadership \u2013 follow the Glassdoor review format; the source is not named in the table). Each row is one review: company and ultimate parent, role mapping, job title, review time and language, reviewer employment status and tenure, ratings, review text (summary, pros, cons, advice), helpful votes and location."
+    },
+    {
+      "family": "REVELIO_SENTIMENT_REVIEW_TRENDS",
+      "subject": "Employee Sentiment & Reviews",
+      "type": "Fact \u2013 aggregate",
+      "latest_table": "REVELIO_SENTIMENT_REVIEW_TRENDS_202611",
+      "rows": "50876290",
+      "grain": "One row per RCID \u00d7 COUNTRY \u00d7 JOB_CATEGORY \u00d7 MONTH",
+      "primary_key": "RCID + COUNTRY + JOB_CATEGORY + MONTH",
+      "description": "Pre-aggregated monthly review ratings. For each company, country, job category and month it gives the average overall rating and nine sub-ratings (career opportunities, compensation & benefits, culture & values, diversity & inclusion, senior leadership, work-life balance, CEO, recommend to a friend, business outlook)."
+    },
+    {
+      "family": "REVELIO_SENTIMENT_REVIEW_TRENDS_WEEKLY",
+      "subject": "Employee Sentiment & Reviews",
+      "type": "Fact \u2013 aggregate",
+      "latest_table": "REVELIO_SENTIMENT_REVIEW_TRENDS_WEEKLY_202312",
+      "rows": "5867487720",
+      "grain": "One row per COMPANY \u00d7 COUNTRY \u00d7 JOB_CATEGORY \u00d7 WEEK",
+      "primary_key": "COMPANY + COUNTRY + JOB_CATEGORY + WEEK",
+      "description": "Weekly version of the review trends: average ratings per company, country, job category and week, plus the number of reviews (NUM_REVIEWS). Identified by company name only \u2013 there is no RCID column."
+    },
+    {
+      "family": "REVELIO_SENTIMENT_SCORES",
+      "subject": "Employee Sentiment & Reviews",
+      "type": "Fact \u2013 aggregate",
+      "latest_table": "REVELIO_SENTIMENT_SCORES_202611",
+      "rows": "9829",
+      "grain": "One row per company (RCID)",
+      "primary_key": "RCID",
+      "description": "Company-level sentiment scores for 13 topics (management, innovative technology, work-life balance, mentorship, career advancement, diversity & inclusion, co-workers, compensation, culture, company & division size, perks & benefits, onboarding, remote work) with the number of reviews behind them."
+    },
+    {
+      "family": "REVELIO_TRANSITION_INFLOWS",
+      "subject": "Workforce Transitions",
+      "type": "Fact \u2013 event level",
+      "latest_table": "REVELIO_TRANSITION_INFLOWS_202611",
+      "rows": "769100083",
+      "grain": "One row per transition (previous position \u2192 new position)",
+      "primary_key": "PREV_POSITION_ID + NEW_POSITION_ID",
+      "description": "Job-to-job transitions, seen from the destination company (people joining). Each row links a person's previous position (PREV_*) to the next one (NEW_*), with company and ultimate parent, seniority, geography, role (K50, K150, V3), salary and job title on both sides, plus PREV_ENDDATE and NEW_STARTDATE."
+    },
+    {
+      "family": "REVELIO_TRANSITION_OUTFLOWS",
+      "subject": "Workforce Transitions",
+      "type": "Fact \u2013 event level",
+      "latest_table": "REVELIO_TRANSITION_OUTFLOWS_202611",
+      "rows": "747699415",
+      "grain": "One row per transition (previous position \u2192 new position)",
+      "primary_key": "PREV_POSITION_ID + NEW_POSITION_ID",
+      "description": "Job-to-job transitions, seen from the origin company (people leaving). Each row links a person's previous position (PREV_*) to the next one (NEW_*), with company and ultimate parent, seniority, geography, role (K50, K150, V3), salary and job title on both sides, plus PREV_ENDDATE and NEW_STARTDATE."
+    },
+    {
+      "family": "REVELIO_UNIFIED_POSTINGS",
+      "subject": "Job Postings",
+      "type": "Fact \u2013 event level",
+      "latest_table": "REVELIO_UNIFIED_POSTINGS_20261118",
+      "rows": "3049159103",
+      "grain": "One row per job posting",
+      "primary_key": "JOB_ID",
+      "description": "Job postings combined across sources (flags for LinkedIn, Indeed, Liepin, Zhaopin, 51job, Revelio, regional and other aggregators, staffing firms). Each row is one posting: company, location, role mappings (MAPPED_ROLE, K50, K150, JOB_CATEGORY, V3, O*NET), seniority, reported and predicted salary, post and remove dates, title and description, education required, employment-type flags, skill lists, remote type, expected hires and industry (GICS, RICS)."
+    },
+    {
+      "family": "REVELIO_UNIFIED_POSTINGS_EXTRACTED_SKILLS",
+      "subject": "Job Postings",
+      "type": "Bridge (long format)",
+      "latest_table": "REVELIO_UNIFIED_POSTINGS_EXTRACTED_SKILLS_20261118",
+      "rows": "22964104017",
+      "grain": "One row per JOB_ID \u00d7 skill",
+      "primary_key": "JOB_ID + SKILL",
+      "description": "Skills extracted from job-posting text, one skill per row: the extracted phrase (SKILL, lower-case) and its standardised form (SKILL_MAPPED)."
+    }
+  ],
+  "join_keys": [
+    {
+      "key": "RCID",
+      "meaning": "Revelio company ID",
+      "master": "REVELIO_COMPANY_REF_FULL",
+      "families": "REFTBL_RCID2INDUSTRY (RCID) REFTBL_RCID2SECTOR (RCID) REVELIO_COMPANY_REF_FULL (RCID, CHILD_RCID, ULTIMATE_PARENT_RCID) REVELIO_GLASSDOOR_INTERVIEWS (RCID) REVELIO_INDEED_EMPLOYER_RATINGS (RCID) REVELIO_INDEED_HAPPINESS (RCID) REVELIO_INDIVIDUAL_POSITION (RCID, ULTIMATE_PARENT_RCID) REVELIO_LAYOFFS (RCID, ULTIMATE_PARENT_RCID) REVELIO_SENTIMENT_INDEED_INDIVIDUAL_REVIEWS (RCID) REVELIO_SENTIMENT_INDIVIDUAL_REVIEWS (RCID, ULTIMATE_PARENT_RCID) REVELIO_SENTIMENT_REVIEW_TRENDS (RCID) REVELIO_SENTIME",
+      "full_table_check": "Confirmed. INDIVIDUAL_POSITION_202611: RCID empty on 27% of rows; >99.9% of the rest match COMPANY_REF_FULL_202611 (32,190,707 of 32,265,345 distinct RCIDs). Postings (2% block sample): empty on 31%, 99.8% of the rest match. Transition NEW_RCID >99.9%, SENTIMENT_INDIVIDUAL_REVIEW"
+    },
+    {
+      "key": "USER_ID",
+      "meaning": "Person identifier",
+      "master": "REVELIO_INDIVIDUAL_USER",
+      "families": "REVELIO_INDIVIDUAL_POSITION (USER_ID) REVELIO_INDIVIDUAL_USER (USER_ID) REVELIO_INDIVIDUAL_USER_EDUCATION (USER_ID) REVELIO_INDIVIDUAL_USER_SKILL (USER_ID) REVELIO_TRANSITION_INFLOWS (USER_ID) REVELIO_TRANSITION_OUTFLOWS (USER_ID)",
+      "full_table_check": "Confirmed. Every USER_ID of INDIVIDUAL_POSITION in a 1-in-100 slice exists in INDIVIDUAL_USER (6,984,629 of 6,984,629); 67% of users have a position. Block samples: 99.9% of education USER_IDs and 99% of skill USER_IDs exist in INDIVIDUAL_USER."
+    },
+    {
+      "key": "POSITION_ID",
+      "meaning": "Identifier of one job spell",
+      "master": "REVELIO_INDIVIDUAL_POSITION",
+      "families": "REVELIO_INDIVIDUAL_POSITION (POSITION_ID) REVELIO_TRANSITION_INFLOWS (PREV_POSITION_ID, NEW_POSITION_ID) REVELIO_TRANSITION_OUTFLOWS (PREV_POSITION_ID, NEW_POSITION_ID)",
+      "full_table_check": "Confirmed. In a 1-in-100 slice >99.9% of NEW_POSITION_IDs (7,696,977 of 7,697,076) and >99.9% of PREV_POSITION_IDs in TRANSITION_INFLOWS_202611 exist in INDIVIDUAL_POSITION_202611."
+    },
+    {
+      "key": "JOB_ID",
+      "meaning": "Job posting identifier",
+      "master": "REVELIO_UNIFIED_POSTINGS",
+      "families": "REVELIO_UNIFIED_POSTINGS (JOB_ID) REVELIO_UNIFIED_POSTINGS_EXTRACTED_SKILLS (JOB_ID)",
+      "full_table_check": "Confirmed. All 1,766,745 JOB_IDs in a block sample of UNIFIED_POSTINGS_EXTRACTED_SKILLS_20261118 exist in UNIFIED_POSTINGS_20261118."
+    },
+    {
+      "key": "MAPPED_ROLE",
+      "meaning": "Standardised job title (legacy taxonomy)",
+      "master": "REFTBL_JOB_TAXONOMY",
+      "families": "REFTBL_JOB_TAXONOMY (MAPPED_ROLE) REFTBL_MAPPEDROLE2ONET2019 (MAPPED_ROLE) REVELIO_GLASSDOOR_INTERVIEWS (MAPPED_ROLE) REVELIO_INDIVIDUAL_POSITION (MAPPED_ROLE) REVELIO_SENTIMENT_INDEED_INDIVIDUAL_REVIEWS (MAPPED_ROLE) REVELIO_SENTIMENT_INDIVIDUAL_REVIEWS (MAPPED_ROLE) REVELIO_UNIFIED_POSTINGS (MAPPED_ROLE)",
+      "full_table_check": "Confirmed. Positions, postings, Glassdoor interviews and both review tables use the 1,500 roles of REFTBL_JOB_TAXONOMY and nothing else except the placeholder 'empty'. The O*NET crosswalk holds the same 1,500 roles."
+    },
+    {
+      "key": "ROLE_V3_ID / ROLE_K17000_V3",
+      "meaning": "V3 role (finest level)",
+      "master": "REFTBL_JOB_TAXONOMY_V3 (rows with RICS_LABEL = 'global')",
+      "families": "REFTBL_JOB_TAXONOMY_V3 (ROLE_V3_ID, ROLE_K17000_V3) REVELIO_INDIVIDUAL_POSITION (ROLE_K17000_V3, ROLE_V3_ID) REVELIO_SENTIMENT_INDEED_INDIVIDUAL_REVIEWS (ROLE_K17000_V3, ROLE_V3_ID) REVELIO_SENTIMENT_INDIVIDUAL_REVIEWS (ROLE_K17000_V3, ROLE_V3_ID) REVELIO_TRANSITION_INFLOWS (PREV_ROLE_K17000_V3, PREV_ROLE_V3_ID, NEW_ROLE_K17000_V3, NEW_ROLE_V3_ID) REVELIO_TRANSITION_OUTFLOWS (PREV_ROLE_K17000_V3, PREV_ROLE_V3_ID, NEW_ROLE_K17000_V3, NEW_ROLE_V3_ID) REVELIO_UNIFIED_POSTINGS (ROLE_K17000_V3, ROLE_",
+      "full_table_check": "Confirmed, with a condition: the lookup has one row per role and RICS_LABEL, so filter RICS_LABEL = 'global' \u2013 that variant reproduces the labels stored on the fact tables for 100% of sampled rows. All 17,000 ROLE_V3_ID values in positions exist in the lookup; in a 2% block sampl"
+    },
+    {
+      "key": "JOB_CATEGORY / ROLE_K7",
+      "meaning": "Seven broad job families",
+      "master": "REFTBL_JOB_TAXONOMY",
+      "families": "REFTBL_JOB_TAXONOMY (ROLE_K7) REVELIO_INDIVIDUAL_POSITION (JOB_CATEGORY) REVELIO_SENTIMENT_INDIVIDUAL_REVIEWS (JOB_CATEGORY) REVELIO_SENTIMENT_REVIEW_TRENDS (JOB_CATEGORY) REVELIO_SENTIMENT_REVIEW_TRENDS_WEEKLY (JOB_CATEGORY) REVELIO_TRANSITION_INFLOWS (PREV_JOB_CATEGORY, NEW_JOB_CATEGORY) REVELIO_TRANSITION_OUTFLOWS (PREV_JOB_CATEGORY, NEW_JOB_CATEGORY) REVELIO_UNIFIED_POSTINGS (JOB_CATEGORY)",
+      "full_table_check": "Confirmed. Positions and postings use the 7 ROLE_K7 values plus the placeholder 'empty'; JOB_CATEGORY is empty on 0.4% of sampled postings."
+    },
+    {
+      "key": "ROLE_K50 / ROLE_K150",
+      "meaning": "Mid-level role groups \u2013 legacy labels in some tables, V3 labels in others",
+      "master": "REFTBL_JOB_TAXONOMY (legacy labels) / REFTBL_JOB_TAXONOMY_V3 (ROLE_K50_V3, ROLE_K150_V3)",
+      "families": "REFTBL_JOB_TAXONOMY (ROLE_K150, ROLE_K50) REFTBL_JOB_TAXONOMY_V3 (ROLE_K150_V3, ROLE_K50_V3) REVELIO_TRANSITION_INFLOWS (PREV_ROLE_K50, PREV_ROLE_K150, NEW_ROLE_K50, NEW_ROLE_K150) REVELIO_TRANSITION_OUTFLOWS (PREV_ROLE_K50, PREV_ROLE_K150, NEW_ROLE_K50, NEW_ROLE_K150) REVELIO_UNIFIED_POSTINGS (ROLE_K50, ROLE_K150)",
+      "full_table_check": "Confirmed on full tables. TRANSITION_INFLOWS_202611: all 52 NEW_ROLE_K50 and 153 NEW_ROLE_K150 labels are V3 groups; only 4 and 18 also exist in the legacy taxonomy (14% of rows at K50). TRANSITION_INFLOWS_202509: all 50 K50 labels are legacy groups and only 20 are V3 groups. Pos"
+    },
+    {
+      "key": "RICS_K400",
+      "meaning": "Revelio industry (400 groups)",
+      "master": "REFTBL_RICS_TAXONOMY",
+      "families": "REFTBL_RICS2GICS (RICS_K400) REFTBL_RICS_TAXONOMY (RICS_K400) REVELIO_COMPANY_REF_FULL (RICS_K400) REVELIO_UNIFIED_POSTINGS (RICS_K400)",
+      "full_table_check": "Confirmed. All 400 values on COMPANY_REF_FULL_202611 and in a 2% block sample of postings exist in REFTBL_RICS_TAXONOMY. Empty on 100 companies and on 32% of sampled postings."
+    },
+    {
+      "key": "GICS_CODE",
+      "meaning": "GICS sub-industry code",
+      "master": "REFTBL_RICS2GICS",
+      "families": "REFTBL_RICS2GICS (GICS_CODE) REVELIO_COMPANY_REF_FULL (GICS_CODE) REVELIO_UNIFIED_POSTINGS (GICS_CODE)",
+      "full_table_check": "Confirmed. All 114 GICS codes on COMPANY_REF_FULL_202611 exist in REFTBL_RICS2GICS; GICS_CODE is empty on 13% of companies."
+    },
+    {
+      "key": "ONET_CODE",
+      "meaning": "O*NET-SOC 2019 occupation",
+      "master": "REFTBL_MAPPEDROLE2ONET2019",
+      "families": "REFTBL_MAPPEDROLE2ONET2019 (ONET_CODE) REVELIO_UNIFIED_POSTINGS (ONET_CODE)",
+      "full_table_check": "Confirmed. In a 2% block sample of postings 383 of 384 ONET_CODE values exist in the crosswalk; the other is the placeholder 'empty' (0.4% of rows)."
+    },
+    {
+      "key": "INDEED_COMPANY_ID",
+      "meaning": "Indeed company page id",
+      "master": "REVELIO_INDEED_EMPLOYER_RATINGS / INDEED_HAPPINESS",
+      "families": "REVELIO_INDEED_EMPLOYER_RATINGS (INDEED_COMPANY_ID) REVELIO_INDEED_HAPPINESS (INDEED_COMPANY_ID)",
+      "full_table_check": "Confirmed. All 175,091 INDEED_COMPANY_IDs of INDEED_HAPPINESS exist in INDEED_EMPLOYER_RATINGS."
+    },
+    {
+      "key": "SKILL_MAPPED",
+      "meaning": "Standardised skill (current taxonomy, Title Case)",
+      "master": "REFTBL_SKILL_TAXONOMY",
+      "families": "REFTBL_SKILL_TAXONOMY (SKILL_MAPPED) REFTBL_SKILL_TAXONOMY_OLD (SKILL_MAPPED) REVELIO_INDIVIDUAL_USER_SKILL (SKILL_MAPPED) REVELIO_UNIFIED_POSTINGS_EXTRACTED_SKILLS (SKILL_MAPPED)",
+      "full_table_check": "Confirmed (block samples). Of rows that have a SKILL_MAPPED, 99.7% in INDIVIDUAL_USER_SKILL_202611 and 99.6% in UNIFIED_POSTINGS_EXTRACTED_SKILLS_20261118 match REFTBL_SKILL_TAXONOMY exactly; none match REFTBL_SKILL_TAXONOMY_OLD. SKILL_MAPPED is empty on 14% of user-skill rows."
+    },
+    {
+      "key": "Raw skill text",
+      "meaning": "Skill as written (lower-case free text)",
+      "master": "REFTBL_SKILL_TAXONOMY_OLD",
+      "families": "REFTBL_SKILL_SIMILARITY (SKILL1, SKILL2) REFTBL_SKILL_TAXONOMY_OLD (SKILL) REVELIO_INDIVIDUAL_USER_SKILL (SKILL_RAW) REVELIO_UNIFIED_POSTINGS_EXTRACTED_SKILLS (SKILL)",
+      "full_table_check": "Partly. Block samples: 82% of user-skill rows and 33% of posting-skill rows find their raw text in REFTBL_SKILL_TAXONOMY_OLD.SKILL. REFTBL_SKILL_SIMILARITY uses this raw vocabulary: 97% of its skills are SKILL values of the old taxonomy, and 77% of user-skill rows find their SKIL"
+    },
+    {
+      "key": "Raw location",
+      "meaning": "Free-text location string",
+      "master": "REFTBL_LOCATION_MAPPER",
+      "families": "REFTBL_LOCATION_MAPPER (LOCATION) REVELIO_INDIVIDUAL_POSITION (LOCATION_RAW) REVELIO_SENTIMENT_INDIVIDUAL_REVIEWS (LOCATION_RAW) REVELIO_UNIFIED_POSTINGS (LOCATION_RAW)",
+      "full_table_check": "Confirmed. Of rows that have a LOCATION_RAW, >99.9% in a 1% block sample of positions and 99% in a 2% block sample of postings exist in REFTBL_LOCATION_MAPPER."
+    },
+    {
+      "key": "MONTH",
+      "meaning": "Calendar month",
+      "master": "REFTBL_MONTH_TABLE",
+      "families": "REFTBL_MONTH_TABLE (MONTH, NEXT_MONTH) REVELIO_SENTIMENT_REVIEW_TRENDS (MONTH)",
+      "full_table_check": "Partly. 84% of position rows that have a STARTDATE match a calendar month; the calendar starts in 2008 while positions go back to 1950. STARTDATE is empty on 15% of rows."
+    }
+  ],
+  "notes": [
+    {
+      "topic": "Source",
+      "detail": "62 CSV samples (top 1,000 rows per table) exported from MANPOWER_REVELIO_PROD.MANPOWER, plus read-only queries run on the full tables in Snowflake on 2026-11-20."
+    },
+    {
+      "topic": "Generated",
+      "detail": "2026-11-20"
+    },
+    {
+      "topic": "Not random",
+      "detail": "The samples are the first 1,000 rows, not random draws. Some hold a single company (both review trend tables) or about 30 postings (extracted skills), so fill rates and value ranges are indicative only."
+    },
+    {
+      "topic": "Primary keys",
+      "detail": "'PK Evidence from Sample' only shows uniqueness within 1,000 rows. Rely on 'PK Check on Full Table' instead."
+    },
+    {
+      "topic": "Row counts",
+      "detail": "Most tables hold millions or billions of rows, so the sample is a tiny first slice. Only 3 tables are complete in the sample: REFTBL_MONTH_TABLE, REFTBL_RICS2GICS, REFTBL_RICS_TAXONOMY."
+    },
+    {
+      "topic": "Blank vs 'empty'",
+      "detail": "Fill rates count truly blank cells. Many geography and category columns store the literal text 'empty' instead of NULL; these are listed separately and should be treated as missing in analysis."
+    }
+  ]
+}
